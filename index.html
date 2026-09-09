@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Ela ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #16001f, #4b063f, #17001f);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .card {
+      text-align: center;
+      padding: 45px 30px;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 50px rgba(255, 70, 180, 0.25);
+      animation: aparecer 2s ease;
+      z-index: 2;
+    }
+
+    .corazon {
+      font-size: 70px;
+      animation: latido 1.2s infinite;
+    }
+
+    h1 {
+      margin-top: 15px;
+      font-size: 42px;
+      color: #ff8ed8;
+      text-shadow: 0 0 20px #ff2fbd;
+    }
+
+    p {
+      margin-top: 18px;
+      font-size: 23px;
+      line-height: 1.5;
+    }
+
+    .nombre {
+      color: #ffb4e8;
+      font-weight: bold;
+    }
+
+    .corazon-flotante {
+      position: absolute;
+      bottom: -50px;
+      font-size: 25px;
+      animation: subir linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: scale(0.7);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes subir {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="corazon">❤️</div>
+
+    <h1>Te amo, Ela</h1>
+
+    <p>
+      Mi niña hermosa 💗<br>
+      Solo quería recordarte que<br>
+      <strong>te amo muchísimo.</strong>
+    </p>
+
+    <p class="nombre">
+      Eres muy especial para mí ❤️
+    </p>
+  </div>
+
+  <script>
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.className = "corazon-flotante";
+      corazon.innerHTML = "❤️";
+
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.animationDuration = (4 + Math.random() * 5) + "s";
+      corazon.style.fontSize = (15 + Math.random() * 25) + "px";
+
+      document.body.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 9000);
+    }
+
+    setInterval(crearCorazon, 400);
+  </script>
+
+</body>
+</html>
