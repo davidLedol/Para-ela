@@ -1,1 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090c">
+<title>31 días para ti</title>
+<style>
+:root{--bg:#09090c;--panel:#171218;--red:#9e263e;--pink:#e9b8c2;--muted:#b9aeb4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 18%,#32131f 0%,#160e14 38%,var(--bg) 78%);color:#f8edf0;font-family:Georgia,"Times New Roman",serif;padding:26px 18px 34px}
+button{font:inherit}
+main{width:min(100%,460px);margin:0 auto;text-align:center}
+.topline{font:600 10px Arial,sans-serif;letter-spacing:3px;color:#d58b9b;margin:12px 0 22px}
+.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.kicker{font:600 11px Arial,sans-serif;letter-spacing:3px;color:#d58b9b}
+h1{font-size:clamp(42px,11vw,58px);line-height:1.05;font-weight:400;margin:18px 0 14px}
+.hero p{font:15px/1.7 Arial,sans-serif;color:#c7b8bf;max-width:315px;margin:0 auto}
+.heart{font-size:30px;color:#c75b73;margin:25px 0 30px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.13);text-shadow:0 0 20px #c75b7388}}
+.primary{border:1px solid #b34a61;background:linear-gradient(135deg,#a8324c,#681c31);color:#fff;padding:15px 24px;border-radius:14px;font:600 13px Arial,sans-serif;cursor:pointer}
+.smallnote{font:11px Arial,sans-serif;color:#84747d;margin-top:17px}
+.countdown{margin-top:36px;padding:17px 14px 14px;width:min(100%,340px);border:1px solid #56303d;border-radius:16px;background:linear-gradient(145deg,#1b141a,#100d11)}
+.count-title{font:600 9px Arial,sans-serif;letter-spacing:2px;color:#d58b9b;margin-bottom:13px}
+.count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.count-unit{display:flex;flex-direction:column;gap:5px}
+.count-unit strong{font:26px/1 Arial,sans-serif;color:#f8e8ed}
+.count-unit span{font:9px Arial,sans-serif;letter-spacing:1.5px;color:#a98b96}
+.count-foot{font:10px Arial,sans-serif;color:#8f7b84;margin-top:12px}
+h2{font-size:34px;font-weight:400;margin:12px 0 8px}
+.subtitle{font:14px/1.6 Arial,sans-serif;color:var(--muted);max-width:320px;margin:0 auto 24px}
+.stage{background:linear-gradient(145deg,#1d171e,#100e12);border:1px solid #56303d;border-radius:23px;padding:25px 18px 22px;box-shadow:0 22px 70px #0008}
+.daylabel{font:600 10px Arial,sans-serif;letter-spacing:3px;color:#d58b9b}
+.envelope-wrap{height:190px;display:grid;place-items:center;perspective:900px;margin:10px 0 5px}
+.envelope{position:relative;width:230px;height:145px;cursor:pointer;transform-style:preserve-3d;filter:drop-shadow(0 18px 18px #0008)}
+.env-back{position:absolute;inset:0;background:#5d1b2d;border-radius:7px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#8b2940,#541526);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);border-radius:7px}
+.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#b3445c,#762039);clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top;transition:transform .85s;z-index:3}
+.seal{position:absolute;z-index:4;left:50%;top:57%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#9e263e;color:#ffe4e8;font-size:22px}
+.letter{position:absolute;z-index:2;left:10px;right:10px;bottom:8px;height:112px;background:#f1e6df;color:#502d35;border-radius:4px;display:grid;place-items:center;font:italic 15px Georgia;transition:transform .8s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.envelope.open .letter{transform:translateY(-105px)}
+.counter{font:11px Arial,sans-serif;letter-spacing:2px;color:#e8b5c0;margin:8px 0 12px}
+.instruction{font:13px/1.5 Arial,sans-serif;color:#c7b8bf;min-height:38px}
+.dots{display:flex;justify-content:center;gap:9px;margin:14px 0 4px}
+.dot{width:8px;height:8px;border-radius:50%;background:#49303a}
+.dot.active{background:#e7a7b5;box-shadow:0 0 12px #e7a7b588}
+.content{display:none;text-align:left;margin-top:25px;animation:fade .8s ease}
+.content.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.content h3{text-align:center;font-weight:400;font-size:27px;margin:0 0 8px}
+.content .date{text-align:center;font:10px Arial,sans-serif;letter-spacing:2px;color:#d58b9b;margin-bottom:22px}
+.content p{font:14px/1.8 Arial,sans-serif;color:#ded3d7}
+.question{font:italic 18px Georgia!important;color:#f2d9df!important;margin-top:24px}
+.answer-box{display:block;width:100%;min-height:112px;margin-top:13px;padding:14px;border:1px solid #68404d;border-radius:13px;background:#21171e;color:#f5e8ec;font:14px/1.6 Arial,sans-serif;resize:vertical}
+.send{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:#a3344d;color:white;font-weight:600;cursor:pointer}
+.feedback{font:12px/1.5 Arial,sans-serif;color:#e7b8c3;min-height:18px;margin-top:10px;text-align:center}
+.footer{font:10px Arial,sans-serif;color:#796b72;margin-top:20px;letter-spacing:1px}
+.song-player{margin:18px 0 23px;padding:14px;border:1px solid #68404d;border-radius:17px;background:linear-gradient(145deg,#261820,#120e13)}
+.song-top{display:flex;align-items:center;gap:13px;text-align:left}
+.song-cover{width:82px;height:82px;flex:0 0 82px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 70% 25%,#d66a7d,#351421)}
+.song-cover span{font:italic 20px Georgia;color:#fff0f3}
+.song-eyebrow{font:9px Arial,sans-serif;letter-spacing:2px;color:#d58b9b;margin-bottom:6px}
+.song-name{font:17px Georgia;color:#fff0f3}
+.song-artist{font:11px/1.5 Arial,sans-serif;color:#bfaab2;margin-top:5px}
+.song-controls{display:flex;align-items:center;gap:12px;margin-top:14px}
+.song-toggle{width:43px;height:43px;border:1px solid #d77b90;border-radius:50%;background:linear-gradient(145deg,#b74460,#722039);color:white;font:18px Arial;cursor:pointer}
+.song-hint{font:11px Arial,sans-serif;color:#cbaab4}
+.choose-audio{display:none;margin-top:12px;padding:10px;border:1px solid #a9576d;border-radius:10px;background:#21151c;color:#f2d9df}
+.calendar-section{display:none;margin:0 auto 28px;max-width:460px}
+.calendar-section.show{display:block}
+.calendar-heading{font-size:27px;font-weight:400;margin:8px 0}
+.calendar-copy{font:13px/1.6 Arial,sans-serif;color:#b9aeb4;margin:0 auto 18px;max-width:320px}
+.preview-note{display:inline-block;border:1px solid #65404b;color:#e5b4bf;background:#21151c;padding:7px 11px;border-radius:99px;font:10px Arial,sans-serif;margin-bottom:17px}
+.calendar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.day-card{min-height:82px;border:1px solid #4d303a;border-radius:13px;background:linear-gradient(145deg,#21171e,#120f13);color:#f5e8ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.day-card .num{font:600 20px Arial,sans-serif}
+.day-card .date-label{font:9px Arial,sans-serif;color:#ad929c}
+.day-card.special{border-color:#9e5266}
+.day-card.active-day{border-color:#bc6579}
+.back-calendar{margin:18px 0 4px;background:transparent;border:1px solid #63404b;color:#e6b6c0;padding:11px 16px;border-radius:12px;font:12px Arial,sans-serif;cursor:pointer}
+.day-view{display:none;margin:0 auto 24px;max-width:460px}
+.day-view.show{display:block}
+.placeholder-day{padding:28px 15px;text-align:center}
+.placeholder-day .big-heart{font-size:40px;color:#c85b74;margin:10px}
+.placeholder-day h3{font-size:27px;font-weight:400;margin:8px}
+.placeholder-day p{font:13px/1.7 Arial,sans-serif;color:#c6b7be}
+.floating-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.float-heart{position:absolute;pointer-events:auto;cursor:pointer;color:#d85b79;animation:drift linear forwards}
+@keyframes drift{0%{transform:translateY(30px);opacity:0}12%{opacity:.82}100%{transform:translateY(-110vh);opacity:0}}
+.burst-heart{position:fixed;z-index:30;pointer-events:none;animation:burst 850ms ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.45)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25)}}
+@media(max-width:360px){.calendar-grid{gap:6px}.day-card{min-height:73px}}
+</style>
+</head>
+<body>
+<div class="floating-hearts" id="floatingHearts"></div>
+<main>
+<div class="topline">UN DETALLE HECHO PARA TI</div>
 
+<section class="hero" id="home">
+<div class="kicker">18 DE DICIEMBRE · 31 DÍAS</div>
+<h1>31 días<br>para ti.</h1>
+<p>No quería regalarte solamente algo. Quería prepararte pequeñas sorpresas, una por cada día.</p>
+<div class="heart">♥</div>
+<button class="primary" id="start" type="button">Entrar a nuestro calendario</button>
+<div class="smallnote">Un día a la vez. Sin prisas. ♡</div>
+<div class="countdown">
+<div class="count-title">LA PRIMERA SORPRESA LLEGA EN</div>
+<div class="count-grid">
+<div class="count-unit"><strong id="cd-days">--</strong><span>DÍAS</span></div>
+<div class="count-unit"><strong id="cd-hours">--</strong><span>HORAS</span></div>
+<div class="count-unit"><strong id="cd-minutes">--</strong><span>MIN</span></div>
+<div class="count-unit"><strong id="cd-seconds">--</strong><span>SEG</span></div>
+</div>
+<div class="count-foot" id="count-foot">18 de diciembre · 00:00</div>
+</div>
+</section>
+
+<section class="calendar-section" id="calendar">
+<div class="kicker">TU PEQUEÑO UNIVERSO</div>
+<h2 class="calendar-heading">Elige un día.</h2>
+<p class="calendar-copy">Cada número guarda una sorpresa. Por ahora puedes explorar los 31 para que veas cómo va tomando forma.</p>
+<div class="preview-note">MODO VISTA PREVIA · TODOS LOS DÍAS ABIERTOS</div>
+<div class="calendar-grid" id="calendarGrid"></div>
+<button class="back-calendar" id="backHome" type="button">← Volver al inicio</button>
+</section>
+
+<section class="day-view" id="dayView">
+<div class="kicker" id="dayKicker">UNA PEQUEÑA SORPRESA</div>
+<h2 id="dayTitle">Hay algo para ti.</h2>
+<p class="subtitle" id="daySubtitle">Abre tu sobre.</p>
+<section class="stage" id="envelopeStage">
+<div class="daylabel" id="dayLabel">DÍA 01 / 31</div>
+<div class="envelope-wrap">
+<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Toca cinco veces para abrir la carta">
+<div class="env-back"></div><div class="letter">Para alguien especial ♡</div>
+<div class="env-front"></div><div class="env-flap"></div><div class="seal">♥</div>
+</div>
+</div>
+<div class="counter" id="counter">0 / 5 TOQUES</div>
+<p class="instruction" id="instruction">Cada toque te acerca un poquito más.</p>
+<div class="dots" id="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<article class="content" id="content">
+<div class="date">18 DE DICIEMBRE</div>
+<h3>Una canción para ti.</h3>
+<div class="song-player" id="songPlayer">
+<div class="song-top">
+<div class="song-cover"><span>TODA</span></div>
+<div>
+<div class="song-eyebrow">DÍA 01 · UNA CANCIÓN PARA TI</div>
+<div class="song-name">TODA (Remix)</div>
+<div class="song-artist">Alex Rose, Cazzu, Lenny Tavárez, Rauw Alejandro &amp; Lyanno</div>
+</div>
+</div>
+<div class="song-controls">
+<button class="song-toggle" id="songToggle" type="button">▶</button>
+<div class="song-hint" id="songHint">Reproduce mientras lees ♡</div>
+</div>
+<button class="choose-audio" id="chooseAudio" type="button">Buscar canción en el celular</button>
+<input id="audioFilePicker" type="file" accept="audio/*,.mp3" hidden>
+<audio id="dayOneAudio" preload="metadata">
+<source src="./canciones/toda-remix.mp3" type="audio/mpeg">
+</audio>
+</div>
+<p><strong>Hay algo que quiero hacer contigo.</strong></p>
+<p>Durante los próximos días vas a encontrar pequeñas sorpresas. Algunas serán bonitas, otras quizá te hagan reír y otras tendrán un significado que solamente nosotros entenderemos.</p>
+<p>No tienes que responder nada si no quieres. Solo quiero que disfrutes cada día y descubras qué preparé para ti.</p>
+<p class="question">Pero antes, una cosita...<br>Quiero leerte. ¿Qué te gustaría decirme o qué te gustaría que viviéramos juntos?</p>
+<textarea class="answer-box" id="dayOneAnswer" rows="4" maxlength="1000" placeholder="Escribe aquí lo que quieras decirme... ♡"></textarea>
+<button class="send" id="send" type="button">Guardar mi respuesta</button>
+<div class="feedback" id="feedback">Puedes escribir lo que quieras. No hay respuestas incorrectas. ♡</div>
+<p style="text-align:center;color:#dca5b1;font-style:italic">Y esto apenas comienza. ♡</p>
+</article>
+</section>
+<section class="stage placeholder-day" id="placeholderDay" style="display:none">
+<div class="big-heart">♡</div>
+<h3 id="placeholderTitle">Esta sorpresa está tomando forma.</h3>
+<p id="placeholderText">Este día ya está abierto en la vista previa. Su contenido lo iremos creando juntos, poco a poco.</p>
+</section>
+<button class="back-calendar" id="backCalendar" type="button">← Volver al calendario</button>
+</section>
+<div class="footer">HECHO CON CARIÑO · DÍA A DÍA</div>
+</main>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const home=$('home'), calendar=$('calendar'), dayView=$('dayView'), grid=$('calendarGrid');
+const envelopeStage=$('envelopeStage'), placeholderDay=$('placeholderDay');
+const envelope=$('envelope'), content=$('content'), counter=$('counter'), instruction=$('instruction');
+const dots=Array.from(document.querySelectorAll('#dots .dot'));
+const specialDates={7:'Nochebuena',8:'Navidad',14:'Fin de año',15:'Año Nuevo'};
+let taps=0, envelopeOpened=false, selectedAudioUrl=null;
+const dateForDay=n=>new Date(2026,11,17+n);
+const monthShort=d=>d.toLocaleDateString('es-CO',{month:'short'}).replace('.','').toUpperCase();
+const fullDate=d=>d.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+
+function pauseAudio(){
+const audio=$('dayOneAudio');
+audio.pause();
+$('songToggle').textContent='▶';
+$('songPlayer').classList.remove('playing');
+}
+function showHome(){
+pauseAudio();
+home.style.display='flex';
+calendar.style.display='none';
+dayView.style.display='none';
+calendar.classList.remove('show');
+dayView.classList.remove('show');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function showCalendar(){
+pauseAudio();
+home.style.display='none';
+dayView.style.display='none';
+calendar.style.display='block';
+calendar.classList.add('show');
+dayView.classList.remove('show');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetEnvelope(){
+taps=0;
+envelopeOpened=false;
+envelope.classList.remove('open','shake1','shake2','shake3','shake4');
+counter.textContent='0 / 5 TOQUES';
+instruction.textContent='Cada toque te acerca un poquito más.';
+content.classList.remove('show');
+dots.forEach(dot=>dot.classList.remove('active'));
+}
+function openDay(n){
+pauseAudio();
+home.style.display='none';
+calendar.style.display='none';
+calendar.classList.remove('show');
+dayView.style.display='block';
+dayView.classList.add('show');
+$('dayKicker').textContent=specialDates[n]?'UNA FECHA ESPECIAL · '+specialDates[n].toUpperCase():'UNA PEQUEÑA SORPRESA';
+$('dayTitle').textContent=specialDates[n]|| (n===1?'Hay algo para ti.':'Una sorpresa te espera.');
+$('daySubtitle').textContent=n===1?'Hay un sobre con algo que quiero contarte.':'Este día ya está abierto en la vista previa.';
+$('dayLabel').textContent='DÍA '+String(n).padStart(2,'0')+' / 31';
+const date=dateForDay(n);
+document.querySelector('#content .date').textContent=fullDate(date).toUpperCase();
+envelopeStage.style.display=n===1?'block':'none';
+placeholderDay.style.display=n===1?'none':'block';
+if(n!==1){
+$('placeholderTitle').textContent=specialDates[n]||'Esta sorpresa está tomando forma.';
+$('placeholderText').textContent='Este es el día '+n+', '+fullDate(date)+'. Su contenido lo iremos creando juntos, poco a poco.';
+}else{
+resetEnvelope();
+const saved=localStorage.getItem('respuesta-dia-1');
+$('dayOneAnswer').value=saved||'';
+$('feedback').textContent=saved?'Tu respuesta está guardada en este dispositivo. ♡':'Puedes escribir lo que quieras. No hay respuestas incorrectas. ♡';
+}
+document.querySelectorAll('.day-card').forEach(card=>card.classList.toggle('active-day',Number(card.dataset.day)===n));
+window.scrollTo({top:0,behavior:'smooth'});
+}
+for(let n=1;n<=31;n++){
+const date=dateForDay(n);
+const card=document.createElement('button');
+card.type='button';
+card.className='day-card'+(specialDates[n]?' special':'');
+card.dataset.day=String(n);
+card.innerHTML='<span class="num">'+String(n).padStart(2,'0')+'</span><span class="date-label">'+date.getDate()+' '+monthShort(date)+'</span>';
+card.addEventListener('click',()=>openDay(n));
+grid.appendChild(card);
+}
+$('start').addEventListener('click',showCalendar);
+$('backHome').addEventListener('click',showHome);
+$('backCalendar').addEventListener('click',()=>{
+pauseAudio();
+dayView.style.display='none';
+dayView.classList.remove('show');
+calendar.style.display='block';
+calendar.classList.add('show');
+window.scrollTo({top:0,behavior:'smooth'});
+});
+function tapEnvelope(){
+if(envelopeOpened)return;
+taps=Math.min(taps+1,5);
+counter.textContent=taps+' / 5 TOQUES';
+dots.forEach((dot,index)=>dot.classList.toggle('active',index<taps));
+if(taps<5){
+envelope.classList.remove('shake1','shake2','shake3','shake4');
+void envelope.offsetWidth;
+envelope.classList.add('shake'+taps);
+instruction.textContent=taps===4?'Un último toque y la carta será tuya. ♡':'Un poquito más... ♡';
+}else{
+envelopeOpened=true;
+envelope.classList.add('open');
+instruction.textContent='La sorpresa es tuya. ♡';
+counter.textContent='CARTA ABIERTA ♥';
+setTimeout(()=>content.classList.add('show'),650);
+}
+}
+envelope.addEventListener('click',tapEnvelope);
+envelope.addEventListener('keydown',e=>{
+if(e.key==='Enter'||e.key===' '){e.preventDefault();tapEnvelope();}
+});
+$('send').addEventListener('click',()=>{
+const answer=$('dayOneAnswer').value.trim();
+try{
+localStorage.setItem('respuesta-dia-1',answer);
+$('feedback').textContent='Respuesta guardada en este dispositivo. ♡';
+}catch(e){
+$('feedback').textContent='No se pudo guardar en este navegador.';
+}
+});
+const audio=$('dayOneAudio'), toggle=$('songToggle'), hint=$('songHint'), picker=$('audioFilePicker'), choose=$('chooseAudio');
+toggle.addEventListener('click',async()=>{
+if(audio.paused){
+try{
+await audio.play();
+toggle.textContent='Ⅱ';
+hint.textContent='Sonando para ti ♡';
+$('songPlayer').classList.add('playing');
+}catch(e){
+hint.textContent='No se pudo cargar. Selecciona el MP3 aquí:';
+choose.style.display='inline-block';
+}
+}else{
+pauseAudio();
+hint.textContent='Reproduce mientras lees ♡';
+}
+});
+audio.addEventListener('ended',pauseAudio);
+audio.addEventListener('error',()=>{
+hint.textContent='No se encontró el MP3. Selecciónalo aquí:';
+choose.style.display='inline-block';
+});
+choose.addEventListener('click',()=>picker.click());
+picker.addEventListener('change',()=>{
+const file=picker.files&&picker.files[0];
+if(!file)return;
+if(selectedAudioUrl)URL.revokeObjectURL(selectedAudioUrl);
+selectedAudioUrl=URL.createObjectURL(file);
+audio.src=selectedAudioUrl;
+audio.load();
+choose.style.display='none';
+hint.textContent='Canción seleccionada. Toca Play ♡';
+});
+const target=new Date(2026,11,18,0,0,0).getTime();
+function updateCountdown(){
+let remaining=Math.max(0,target-Date.now());
+const days=Math.floor(remaining/86400000);remaining%=86400000;
+const hours=Math.floor(remaining/3600000);remaining%=3600000;
+const minutes=Math.floor(remaining/60000);remaining%=60000;
+const seconds=Math.floor(remaining/1000);
+$('cd-days').textContent=String(days).padStart(2,'0');
+$('cd-hours').textContent=String(hours).padStart(2,'0');
+$('cd-minutes').textContent=String(minutes).padStart(2,'0');
+$('cd-seconds').textContent=String(seconds).padStart(2,'0');
+if(Date.now()>=target)$('count-foot').textContent='La primera sorpresa ya llegó. ♡';
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+const floating=$('floatingHearts');
+function burstAt(x,y){
+for(let i=0;i<9;i++){
+const h=document.createElement('span');
+h.classNam
